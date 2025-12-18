@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "69907205466",
+    "project_id": "autogarant4",
+    "storage_bucket": "autogarant4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:69907205466:android:fc138ff97bcfeaad623763",
+        "android_client_info": {
+          "package_name": "com.example.auto_garant4"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBgW5A70NgVK4JFjfedjEeWlND05MfAXvY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -75,19 +75,22 @@ class ForumScreen extends StatelessWidget {
             return const Center(child: Text('Noch keine Fragen.'));
           },
         ),
-        floatingActionButton: FloatingActionButton(
-          tooltip: 'Neue Frage stellen',
-          child: const Icon(Icons.add),
-          onPressed: () {
-            showDialog(
-              context: context,
-              builder: (ctx) => _NewForumPostDialog(
-                onCreate: (title, content) {
-                  BlocProvider.of<ForumCubit>(context)
-                      .addPost(title, content);
-                  Navigator.of(ctx).pop();
-                },
-              ),
+        floatingActionButton: Builder(
+          builder: (fabContext) {
+            final forumCubit = fabContext.read<ForumCubit>();
+            return FloatingActionButton(
+              tooltip: 'Neue Frage stellen',
+              child: const Icon(Icons.add),
+              onPressed: () {
+                showDialog(
+                  context: fabContext,
+                  builder: (ctx) => _NewForumPostDialog(
+                    onCreate: (title, content) {
+                      forumCubit.addPost(title, content);
+                    },
+                  ),
+                );
+              },
             );
           },
         ),
@@ -241,6 +244,7 @@ class _NewForumPostDialogState extends State<_NewForumPostDialog> {
                 _titleController.text,
                 _contentController.text,
               );
+              Navigator.of(context).pop();
             }
           },
         ),

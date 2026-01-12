@@ -66,23 +66,6 @@ class ForumScreen extends StatelessWidget {
                       child: ForumPostCard(post: post, postId: postId),
                     );
                   }),
-                  const SizedBox(height: 24),
-                  ElevatedButton.icon(
-                    icon: const Icon(Icons.add),
-                    label: const Text('Neue Frage stellen'),
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (ctx) => _NewForumPostDialog(
-                          onCreate: (title, content) {
-                            BlocProvider.of<ForumCubit>(context)
-                                .addPost(title, content);
-                            Navigator.of(ctx).pop();
-                          },
-                        ),
-                      );
-                    },
-                  ),
                 ],
               );
             }
@@ -90,6 +73,22 @@ class ForumScreen extends StatelessWidget {
               return Center(child: Text('Fehler: ${state.message}'));
             }
             return const Center(child: Text('Noch keine Fragen.'));
+          },
+        ),
+        floatingActionButton: FloatingActionButton(
+          tooltip: 'Neue Frage stellen',
+          child: const Icon(Icons.add),
+          onPressed: () {
+            showDialog(
+              context: context,
+              builder: (ctx) => _NewForumPostDialog(
+                onCreate: (title, content) {
+                  BlocProvider.of<ForumCubit>(context)
+                      .addPost(title, content);
+                  Navigator.of(ctx).pop();
+                },
+              ),
+            );
           },
         ),
       ),

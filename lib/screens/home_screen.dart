@@ -102,6 +102,10 @@ class _HomeScreenState extends State<HomeScreen> {
               _buildFilterRow(brands, fuels),
               Expanded(
                 child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ), // Padding um die Auto-Karten
                   itemCount: filteredCars.length,
                   itemBuilder: (context, index) {
                     final car = filteredCars[index];
